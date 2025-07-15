@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yew + Tailwind</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <base href="full-stack-app-rust/" />
+<link rel="modulepreload" href="full-stack-app-rust/frontend-b498e7a1d209ea1.js" crossorigin="anonymous" integrity="sha384-RoqhMD9GQgWmKAOikOPrrnHItCqoVfzOySzCPz82MiBlceloIfV3R2vBdyZAFUj4"><link rel="preload" href="full-stack-app-rust/frontend-b498e7a1d209ea1_bg.wasm" crossorigin="anonymous" integrity="sha384-N3o5bS1qk0gJbPEgKa9FCVgLfRzUbYGp2uYKTm2AXvm+/KPjs8OGdFV63LFlQshL" as="fetch" type="application/wasm"></head>
+
+<body>
+    <div id="app"></div>
+    <script type="module">
+        import init from './pkg/frontend.js';
+        init();
+    </script>
+
+<script type="module">
+import init, * as bindings from 'full-stack-app-rust/frontend-b498e7a1d209ea1.js';
+const wasm = await init({ module_or_path: 'full-stack-app-rust/frontend-b498e7a1d209ea1_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script></body>
+
+</html>
